@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About - Project Forge</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: linear-gradient(135deg, #050505, #0f172a, #050505);
+      color: #e5e7eb;
+    }
+
+    /* NAVBAR */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 30px;
+      background: rgba(0,0,0,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid #2a2a2a;
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .nav-left img {
+      height: 70px;
+      filter: drop-shadow(0 0 10px rgba(255,140,0,0.7));
+    }
+
+    .nav-title {
+      font-size: 20px;
+      font-weight: bold;
+      color: #ffa94d;
+    }
+
+    /* CONTENT */
+    .container {
+      max-width: 800px;
+      margin: auto;
+      padding: 80px 20px;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 48px;
+      margin-bottom: 20px;
+      background: linear-gradient(90deg, #ff8c00, #ffa94d);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    p {
+      color: #d1d5db;
+      font-size: 18px;
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+
+    a {
+      color: #ffa94d;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .card {
+      background: #111827;
+      padding: 30px;
+      border-radius: 16px;
+      border: 1px solid #2f2f2f;
+      box-shadow: 0 0 20px rgba(255,140,0,0.08);
+      margin-top: 30px;
+    }
+
+    .footer {
+      text-align: center;
+      padding: 30px;
+      color: #9ca3af;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <div class="navbar">
+    <div class="nav-left">
+        <form method="post" action="/">
+      <button><img src="{{ url_for('static', filename='images/logo.png') }}" alt="Project Forge Logo"></button>
+    </form>
+    </div>
+  </div>
+
+  <!-- ABOUT CONTENT -->
+  <div class="container">
+    <h1>About Project Forge</h1>
+
+    <div class="card">
+      <p>
+        Project Forge is a platform built for young creators who are passionate about technology.
+        It’s a place where you can showcase your projects, share your ideas, and build a portfolio
+        that grows with you.
+      </p>
+
+      <p>
+        Whether you're creating games, apps, websites, or experimenting with new tech,
+        Project Forge gives you a space to publish your work and connect with others.
+      </p>
+
+      <p>
+        The goal is simple: help young innovators build, learn, and inspire each other.
+      </p>
+
+      <p>
+        Want to see more from the creator? Check out their blog here:
+        <br><br>
+        <a href="https://roboswordblog.github.io/robosword" target="_blank">
+          roboswordblog.github.io/robosword
+        </a>
+      </p>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    © 2026 Project Forge. Built for young creators.
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - Project Forge</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      /* Slightly lighter dark gradient for better readability */
+      background: linear-gradient(135deg, #050505, #0f172a, #050505);
+      color: #e5e7eb; /* softer white */
+    }
+
+    /* NAVBAR */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 30px;
+      background: rgba(0,0,0,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid #2a2a2a;
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .nav-left img {
+      height: 70px;
+      filter: drop-shadow(0 0 10px rgba(255,140,0,0.7));
+    }
+
+    .nav-title {
+      font-size: 20px;
+      font-weight: bold;
+      color: #ffa94d; /* brighter orange */
+    }
+
+    /* LOGIN BOX */
+    .login-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: calc(100vh - 100px);
+    }
+
+    .login-card {
+      /* slightly lighter card for contrast */
+      background: #111827;
+      padding: 40px;
+      border-radius: 16px;
+      border: 1px solid #2f2f2f;
+      box-shadow: 0 0 25px rgba(255,140,0,0.12);
+      width: 340px;
+      text-align: center;
+    }
+
+    .login-card h2 {
+      margin-bottom: 20px;
+      color: #ffa94d;
+    }
+
+    .input-group {
+      margin-bottom: 16px;
+      text-align: left;
+    }
+
+    .input-group label {
+      font-size: 14px;
+      color: #d1d5db; /* brighter label */
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .input-group input {
+      width: 100%;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #374151;
+      background: #1f2937; /* lighter input background */
+      color: #f9fafb;
+    }
+
+    .input-group input::placeholder {
+      color: #9ca3af;
+    }
+
+    .input-group input:focus {
+      outline: none;
+      border-color: #ffa94d;
+      box-shadow: 0 0 8px rgba(255,140,0,0.35);
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      background: #ff8c00;
+      color: black;
+      font-weight: bold;
+      box-shadow: 0 0 10px rgba(255,140,0,0.5);
+      transition: 0.2s;
+    }
+
+    button:hover {
+      background: #ffa94d;
+      box-shadow: 0 0 16px rgba(255,140,0,0.8);
+    }
+
+    .signup-link {
+      margin-top: 15px;
+      font-size: 14px;
+      color: #d1d5db;
+    }
+
+    .signup-link a {
+      color: #ffa94d;
+      text-decoration: none;
+    }
+
+    .signup-link a:hover {
+      text-decoration: underline;
+    }
+    .error {
+  background: rgba(255, 0, 0, 0.1);
+  color: #ff6b6b;
+  border: 1px solid #ff4d4d;
+  padding: 10px;
+  border-radius: 8px;
+  margin-bottom: 15px;
+  font-size: 14px;
+}
+
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <div class="navbar">
+    <div class="nav-left">
+      <img src="logo.png" alt="Project Forge Logo">
+      <div class="nav-title">Project Forge</div>
+    </div>
+  </div>
+
+  <!-- LOGIN FORM -->
+  <div class="login-container">
+    <div class="login-card">
+      <h2>Login</h2>
+    {% if a %}
+  <div class="error">
+    Username or Password not correct
+  </div>
+{% endif %}
+      <form action="/home" method="POST">
+        <div class="input-group">
+          <label>Username</label>
+          <input type="text" name="username" placeholder="Enter your username" required>
+        </div>
+        <input type="hidden" name="type" placeholder="Login">
+        <div class="input-group">
+          <label>Password</label>
+          <input type="password" name="password" placeholder="Enter your password" required>
+        </div>
+
+        <button type="submit">Login</button>
+      </form>
+
+
+    </div>
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign Up - Project Forge</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: linear-gradient(135deg, #050505, #0f172a, #050505);
+      color: #e5e7eb;
+    }
+
+    /* NAVBAR */
+    .navbar {
+      display: flex;
+      align-items: center;
+      padding: 16px 30px;
+      background: rgba(0,0,0,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid #2a2a2a;
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .nav-left img {
+      height: 70px;
+      filter: drop-shadow(0 0 10px rgba(255,140,0,0.7));
+    }
+
+    .nav-title {
+      font-size: 20px;
+      font-weight: bold;
+      color: #ffa94d;
+    }
+
+    /* FORM */
+    .signup-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: calc(100vh - 100px);
+    }
+
+    .signup-card {
+      background: #111827;
+      padding: 40px;
+      border-radius: 16px;
+      border: 1px solid #2f2f2f;
+      box-shadow: 0 0 25px rgba(255,140,0,0.12);
+      width: 340px;
+      text-align: center;
+    }
+
+    .signup-card h2 {
+      margin-bottom: 20px;
+      color: #ffa94d;
+    }
+
+    .input-group {
+      margin-bottom: 16px;
+      text-align: left;
+    }
+
+    .input-group label {
+      font-size: 14px;
+      color: #d1d5db;
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .input-group input {
+      width: 100%;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #374151;
+      background: #1f2937;
+      color: #f9fafb;
+    }
+
+    .input-group input:focus {
+      outline: none;
+      border-color: #ffa94d;
+      box-shadow: 0 0 8px rgba(255,140,0,0.35);
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      background: #ff8c00;
+      color: black;
+      font-weight: bold;
+      box-shadow: 0 0 10px rgba(255,140,0,0.5);
+      transition: 0.2s;
+    }
+
+    button:hover {
+      background: #ffa94d;
+      box-shadow: 0 0 16px rgba(255,140,0,0.8);
+    }
+
+    .login-link {
+      margin-top: 15px;
+      font-size: 14px;
+      color: #d1d5db;
+    }
+
+    .login-link a {
+      color: #ffa94d;
+      text-decoration: none;
+    }
+
+    .login-link a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <div class="navbar">
+    <div class="nav-left">
+      <img src="{{ url_for('static', filename='images/logo.png') }}" alt="Project Forge Logo">
+      <div class="nav-title">Project Forge</div>
+    </div>
+  </div>
+
+  <!-- SIGNUP FORM -->
+  <div class="signup-container">
+    <div class="signup-card">
+      <h2>Create Account</h2>
+
+      <form action="/signup" method="POST">
+
+        <!-- HIDDEN FIELD -->
+        <input type="hidden" name="type" value="signup">
+
+        <div class="input-group">
+          <label>Username</label>
+          <input type="text" name="username" required>
+        </div>
+
+        <div class="input-group">
+          <label>Email</label>
+          <input type="email" name="email" required>
+        </div>
+
+        <div class="input-group">
+          <label>Password</label>
+          <input type="password" name="password" required>
+        </div>
+
+        <button type="submit">Sign Up</button>
+      </form>
+
+      <div class="login-link">
+        Already have an account? <a href="/login">Login</a>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>

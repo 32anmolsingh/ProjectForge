@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Project Forge</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: linear-gradient(135deg, #050505, #0f172a, #050505);
+      color: #e5e7eb;
+    }
+
+    /* NAVBAR */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 30px;
+      background: rgba(0,0,0,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid #2a2a2a;
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .nav-left img {
+      height: 80px;
+      width: 150px;
+      filter: drop-shadow(0 0 10px rgba(255,140,0,0.7));
+    }
+
+    .nav-title {
+      font-size: 20px;
+      font-weight: bold;
+      color: #ffa94d;
+    }
+
+    .nav-right {
+      display: flex;
+      gap: 12px;
+    }
+
+    /* HERO */
+    .container {
+      text-align: center;
+      padding: 80px 20px;
+    }
+
+    h1 {
+      font-size: 64px;
+      margin-bottom: 20px;
+      background: linear-gradient(90deg, #ff8c00, #ffa94d);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    p {
+      color: #d1d5db;
+      font-size: 18px;
+      max-width: 600px;
+      margin: 0 auto 30px;
+    }
+
+    button {
+      padding: 12px 22px;
+      font-size: 14px;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .primary {
+      background: #ff8c00;
+      color: black;
+      font-weight: bold;
+      box-shadow: 0 0 10px rgba(255,140,0,0.5);
+    }
+
+    .primary:hover {
+      background: #ffa94d;
+      box-shadow: 0 0 16px rgba(255,140,0,0.8);
+    }
+
+    .outline {
+      background: transparent;
+      border: 1px solid #ffa94d;
+      color: #ffa94d;
+    }
+
+    .outline:hover {
+      background: rgba(255,140,0,0.1);
+    }
+
+    /* FEATURES */
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+      padding: 60px 40px;
+    }
+
+    .card {
+      background: #111827;
+      padding: 30px;
+      border-radius: 16px;
+      border: 1px solid #2f2f2f;
+      box-shadow: 0 0 20px rgba(255,140,0,0.08);
+      transition: 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 0 30px rgba(255,140,0,0.2);
+    }
+
+    .card h3 {
+      margin-bottom: 10px;
+      color: #ffa94d;
+    }
+
+    .footer {
+      text-align: center;
+      padding: 30px;
+      color: #9ca3af;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <div class="navbar">
+    <div class="nav-left">
+      <img src="{{ url_for('static', filename='images/logo.png') }}" alt="Project Forge Logo">
+    </div>
+
+    <div class="nav-right">
+    <form action="/about" method="post">
+      <button class="outline" type="submit">About</button>
+    </form>
+      <form action="/login" method="POST">
+        <button class="outline" type="submit">Login</button>
+      </form>
+
+      <form action="/signup" method="POST">
+        <button class="primary" type="submit">Sign Up</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <div class="container">
+    <h1>Project Forge</h1>
+    <p>Build. Share. Inspire. A place where young creators showcase their tech projects and ideas.</p>
+  </div>
+
+  <!-- FEATURES -->
+  <div class="features">
+    <div class="card">
+      <h3>🚀 Launch Projects</h3>
+      <p>Share your apps, games, and experiments with the world.</p>
+    </div>
+
+    <div class="card">
+      <h3>💻 Build Portfolio</h3>
+      <p>Create a personal tech portfolio that grows with you.</p>
+    </div>
+
+    <div class="card">
+      <h3>🌐 Join Community</h3>
+      <p>Connect with other young innovators and get inspired.</p>
+    </div>
+  </div>
+
+  <!-- CTA -->
+  <div class="container">
+    <h2 style="color:#ffa94d;">Start Building Today</h2>
+    <form action="/signup" method="POST">
+      <button class="primary" type="submit">Create Your Portfolio</button>
+    </form>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    © 2026 Project Forge. Built for young creators.
+  </div>
+
+</body>
+</html>
